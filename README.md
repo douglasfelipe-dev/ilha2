@@ -27,6 +27,14 @@ de propósito: enquanto os binários não forem publicados no GitHub Pages, não
 nem botão morto. Quando for publicar os arquivos, basta trocar os dois cartões `.soon` por
 links reais para os arquivos (ex.: `href="WinOrbit-Setup-6.0.1.exe"`).
 
+## Link do autor (rodapé)
+
+O link do rodapé aponta para `https://linktr.ee/douglasfelipe.dev` (Linktree do
+Douglas Felipe Dev., abre em nova aba). Não usar `https://douglasfelipe.dev`:
+esse domínio não pertence ao autor — hoje ele resolve para um site de outra
+pessoa (Douglas Souza, hospedado na Vercel), e era isso que causava o
+redirecionamento errado ao clicar no rodapé do site publicado.
+
 ## Notas
 
 - Os dados do monitor (CPU/RAM/temperatura) são **simulados e rotulados** na página.
