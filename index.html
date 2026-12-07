@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinOrbit 6.0.1 — Ilha Dinâmica para Windows | Douglas Felipe Dev.</title>
+<meta name="description" content="WinOrbit 6.0.1: ilha dinâmica interativa, músicas do YouTube e locais, notificações e downloads em cartões, Modo Retrô 16 bits, widgets de vidro e monitoramento — em português. Criado por Douglas Felipe Dev.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a1626'/><text x='50' y='68' font-size='52' text-anchor='middle'>🍊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="#inicio">🍊 Win<b>Orbit</b> <span class="ver">6.0.1</span></a>
+  <nav aria-label="Seções do site">
+    <a href="#ilha">Ilha interativa</a>
+    <a href="#monitor">Desempenho</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#retro">Modo Retrô</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#instalar">Instalar</a>
+    <a href="#faq">FAQ</a>
+    <button id="soundBtn" aria-pressed="false" title="Ligar sons de interface (demonstração)">🔇 Som</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <span class="badge">✦ NOVO NA 6.0.1 — Modo Retrô 16 bits completo, num botão só</span>
+    <h1>A sua Ilha Dinâmica<br>para o <span class="hl">Windows</span></h1>
+    <p class="lead">Músicas do YouTube e do seu PC tocando na ilha, notificações e downloads em cartões, clima, widgets de vidro e um modo retrô 16 bits inteiro — rápido, leve e em português brasileiro. Role a página e experimente tudo aqui mesmo, sem baixar nada.</p>
+    <div class="cta">
+      <a class="btn" href="#ilha" data-blip>▶ Experimentar a ilha</a>
+      <a class="btn pink" href="#monitor" data-blip>📊 Ver o desempenho</a>
+      <a class="btn teal" href="#instalar" data-blip>⬇ Downloads — em breve</a>
+    </div>
+    <div class="meta"><span>Windows 10 (2004+) / 11 · 64 bits</span><span>Sem telemetria</span><span>Instalação por usuário, sem administrador</span><span>Não assinado — veja os avisos abaixo</span></div>
+    <div class="hero-pill" id="heroPill" aria-hidden="true">
+      <span class="dot"></span>
+      <span><span class="t">Sua música</span><br><span class="s">tocando na ilha · role para testar ↓</span></span>
+      <span class="eq" style="display:flex"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <p class="scroll-hint">▼ continue rolando — cada seção se constrói diante dos seus olhos ▼</p>
+  </div>
+</section>
+
+<!-- ================= ILHA INTERATIVA ================= -->
+<section class="pad" id="ilha">
+  <div class="wrap">
+    <p class="kicker reveal">Laboratório da ilha</p>
+    <h2 class="reveal">Clique, teste, simule — <span style="color:var(--yellow)">é a ilha de verdade</span> (em miniatura)</h2>
+    <p class="sub reveal d1">Isto não é vídeo: é uma demonstração fiel ao comportamento do aplicativo. Clique na ilha para abrir e fechar, troque de faixa, pausue, simule uma notificação chegando e um download terminando — veja os cartões aparecerem como aparecem no seu Windows.</p>
+    <div class="stage reveal zoom">
+      <p class="stage-label">WinOrbit · ilha demonstrativa</p>
+      <div class="island-shell">
+        <div class="pill open" id="demoPill" role="button" tabindex="0" aria-expanded="true" aria-label="Ilha demonstrativa. Clique para abrir ou fechar.">
+          <span class="coverflow" id="demoCover">🎵</span>
+          <span class="dot"></span>
+          <span style="min-width:0"><span class="tt" id="demoTitle">Never Gonna Give You Up</span><br><span class="ss" id="demoSub">Rick Astley · tocando na ilha</span></span>
+          <span class="eq" id="demoEq"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="panel show" id="demoPanel">
+          <div class="panel-inner" id="demoPanelInner"></div>
+        </div>
+        <div class="dlbar" id="dlBar" aria-hidden="true"><i id="dlFill"></i></div>
+      </div>
+      <div class="controls">
+        <button class="btn small teal" id="btnPlay" data-blip aria-pressed="true">❚❚ Pausar</button>
+        <button class="btn small pink" id="btnNext" data-blip>Próxima faixa ⏭</button>
+        <button class="btn small" id="btnNotif" data-blip>🔔 Simular notificação</button>
+        <button class="btn small purple" id="btnDownload" data-blip>⬇ Simular download</button>
+        <button class="btn small paper" id="btnClima" data-blip>🌦 Clima</button>
+      </div>
+      <p class="sim-note" id="demoStatus">Dica: clique na ilha para recolher/abrir · o cartão de notificação espera enquanto o mouse está sobre ele, como no app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP SE MONTANDO (sticky scroll) ================= -->
+<section id="montando" aria-label="O aplicativo se montando conforme a rolagem">
+  <div class="sticky-stage">
+    <p class="kicker">Scroll = construção</p>
+    <div class="mock-window" id="buildWindow">
+      <div class="mw-bar"><i style="background:#ef4c6a"></i><i style="background:#ffc23d"></i><i style="background:#52d6a0"></i></div>
+      <div class="build-cap" data-build="1"><span class="dot"></span><b>Sua música</b><span style="color:var(--muted);font-size:.85rem">tocando</span></div>
+      <div class="build-card" data-build="2"><b>🔔 WhatsApp</b><br><span style="color:#554a75">Nova mensagem — clique para abrir o app de origem</span></div>
+      <div class="build-tabs" data-build="3"><span class="hot">🎵 Mídia</span><span>🪟 Controle</span><span>📊 Sistema</span><span>🔔 Avisos</span><span>🌦 Clima</span></div>
+    </div>
+    <p class="build-caption" id="buildCaption">Continue rolando…</p>
+    <div class="build-progress"><i id="buildFill"></i></div>
+  </div>
+</section>
+
+<!-- ================= MONITOR CPU/RAM ================= -->
+<section class="pad" id="monitor">
+  <div class="wrap">
+    <p class="kicker reveal">Laboratório de desempenho</p>
+    <h2 class="reveal">CPU e RAM — <span style="color:var(--yellow)">gráficos que respondem a você</span></h2>
+    <p class="sub reveal d1">No aplicativo, o monitor do sistema mostra CPU, memória, rede e GPU ao vivo. Aqui, a prévia é <b>simulada</b>: aperte os cenários ou arraste o controle e veja os gráficos reagirem — os números abaixo são ilustrativos, não são do seu computador.</p>
+    <div class="lab reveal zoom">
+      <div class="lab-grid">
+        <div>
+          <canvas id="chart" width="640" height="230" aria-label="Gráfico demonstrativo de CPU e RAM ao longo do tempo"></canvas>
+          <div class="scenarios" role="group" aria-label="Cenários de carga simulada">
+            <button class="scen" data-scen="normal" aria-pressed="true" data-blip>😌 Normal</button>
+            <button class="scen" data-scen="alta" aria-pressed="false" data-blip>🔥 Alta carga</button>
+            <button class="scen" data-scen="extrema" aria-pressed="false" data-blip>🚀 Extrema</button>
+            <label style="font-weight:800">Carga simulada <input type="range" id="loadRange" min="0" max="100" value="30" aria-label="Ajustar carga simulada"> <span id="loadVal">30%</span></label>
+          </div>
+          <span class="sim-tag">⚠ Dados simulados — prévia ilustrativa, não é o seu PC</span>
+        </div>
+        <div>
+          <div class="meter"><div class="lab-row"><span>CPU</span><span id="cpuVal">—</span></div><div class="bar cpu"><i id="cpuBar"></i></div></div>
+          <div class="meter"><div class="lab-row"><span>RAM</span><span id="ramVal">—</span></div><div class="bar ram"><i id="ramBar"></i></div></div>
+          <div class="meter"><div class="lab-row"><span>TEMPERATURA (SIMULADA)</span><span id="tempVal">—</span></div><div class="bar temp"><i id="tempBar"></i></div></div>
+          <p style="color:var(--muted);line-height:1.6;margin:6px 0 0">No app real, tudo isso fica na aba Sistema da ilha e nos widgets — parado quando ninguém está olhando, para não gastar CPU à toa. É o mesmo cuidado que este site usa: os gráficos só animam quando estão na tela.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECURSOS ================= -->
+<section class="pad" id="recursos">
+  <div class="wrap">
+    <p class="kicker reveal">Recursos</p>
+    <h2 class="reveal">Tudo o que o WinOrbit faz</h2>
+    <p class="sub reveal d1">Passe o mouse pelos cartões (eles inclinam em 3D) e use os links — cada um pula para a demonstração do assunto.</p>
+    <div class="grid">
+      <article class="card tilt reveal"><span class="ic">🏝️</span><h3>Ilha em todas as telas</h3><p>Passe o mouse sobre a ilha e ela abre sozinha; tire o mouse e ela recolhe. Com vários monitores, cada tela tem sua ilha, arrastável para qualquer borda. <a href="#ilha">Testar a ilha ↑</a></p></article>
+      <article class="card tilt reveal d1"><span class="ic">🎵</span><h3>Música com avanço automático</h3><p>YouTube (player oficial incorporado) e arquivos locais nas suas pastas, com capa, letra, modo dormir — e a próxima faixa começa sozinha no fim da anterior. <a href="#ilha">Ouvir a simulação ↑</a></p></article>
+      <article class="card tilt reveal d2"><span class="ic">🖐️</span><h3>Organizar arrastando</h3><p>Segure uma faixa e arraste para cima ou para baixo, ou solte em outra pasta. Os outros itens se abrem em animação para mostrar o novo lugar.</p></article>
+      <article class="card tilt reveal d3"><span class="ic">🔔</span><h3>Notificações e downloads</h3><p>Cartões na ilha para avisos de apps e para downloads concluídos do navegador — mesmo com música tocando e com a ilha aberta (eles esperam na fila). <a href="#ilha">Simular um aviso ↑</a></p></article>
+      <article class="card tilt reveal"><span class="ic">🎨</span><h3>Temas — e o Modo Retrô 16 bits</h3><p>Os temas atuais continuam. O <b>Modo Retrô 16 bits</b> troca fonte, ícones, animação e cores num botão só. <a href="#retro">Testar o modo ↓</a></p></article>
+      <article class="card tilt reveal d1"><span class="ic">🪟</span><h3>Widgets de vidro</h3><p>Relógio (com skin Pixel!), clima, notas, tarefas e mais na área de trabalho, arrastáveis e em vários tamanhos — incluindo o conjunto Retrô Gamer pronto para aplicar.</p></article>
+      <article class="card tilt reveal d2"><span class="ic">🚀</span><h3>Iniciador Alt+Espaço</h3><p>Abra apps e use comandos em português: <i>temporizador 5 min</i>, <i>lembre-me em 20 min</i>, <i>que horas são em Tóquio</i>.</p></article>
+      <article class="card tilt reveal d3"><span class="ic">🔒</span><h3>Privacidade primeiro</h3><p>Sem telemetria. Cada acesso à rede tem interruptor próprio, e o app não verifica atualizações. <a href="#privacidade">Ler as regras ↓</a></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODO RETRÔ DEMO ================= -->
+<section class="pad" id="retro">
+  <div class="wrap">
+    <p class="kicker reveal">Modo Retrô 16 bits</p>
+    <h2 class="reveal">Aperte o botão — <span style="color:var(--yellow)">o app inteiro vira 16 bits</span></h2>
+    <p class="sub reveal d1">Réplica interativa do botão real (Configurações › Tema 8, e na bandeja): ligou → fonte pixel, ícones pixel, cantos retos e scanlines; desligou → volta exatamente o que estava antes.</p>
+    <div class="retro-switch-row reveal">
+      <button class="switch" id="retroSwitch" aria-pressed="false" aria-label="Ligar ou desligar o Modo Retrô 16 bits (demonstração)" data-blip></button>
+      <b id="retroState">Modo Retrô: desligado — app no visual de vidro atual.</b>
+    </div>
+    <div class="mock-app reveal zoom" id="retroMock">
+      <div class="side">
+        <span class="hot">🏠 Início</span><span>🎵 Músicas</span><span>🎨 Aparência</span><span>🪟 Widgets</span><span>⚙️ Configurações</span>
+      </div>
+      <div class="main">
+        <h4>Janela principal (demonstração)</h4>
+        <p>É assim que o WinOrbit se apresenta: vidro líquido, cantos arredondados e fonte do sistema. Ligue o interruptor acima e veja o mesmo aplicativo virar cartucho de 16 bits — sem perder onde cada coisa está.</p>
+        <button class="chipbtn" id="retroFakeBtn" data-blip>Botão de demonstração</button>
+      </div>
+    </div>
+    <p class="sim-note reveal">No aplicativo real, o botão fica em Configurações › Tema 8 · Retrô 16 Bits e na bandeja — e guarda o seu tema para restaurar ao desligar.</p>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="pad" id="como-funciona">
+  <div class="wrap">
+    <p class="kicker reveal">Como funciona</p>
+    <h2 class="reveal">Da instalação à ilha em quatro passos</h2>
+    <div class="steps">
+      <div class="step reveal"><h3 style="margin:4px 0 0">Instale ou use o portátil</h3><p>Instalador por usuário (sem administrador) ou portátil que roda de qualquer pasta. Tudo embutido — nada de .NET para instalar. <b>(Downloads neste site: em breve, na seção abaixo.)</b></p></div>
+      <div class="step reveal d1"><h3 style="margin:4px 0 0">A ilha aparece no topo</h3><p>Ela fica recolhida como cápsula. Passe o mouse por um instante e ela abre; clicando, você fixa a abertura. Arraste para a borda que preferir.</p></div>
+      <div class="step reveal d2"><h3 style="margin:4px 0 0">Monte suas pastas de música</h3><p>Em <b>Músicas</b>, crie pastas, cole links do YouTube ou adicione arquivos do PC. Arraste as faixas para ordenar e entre pastas; aperte o play e a fila avança sozinha ao fim de cada faixa.</p></div>
+      <div class="step reveal d3"><h3 style="margin:4px 0 0">Ajuste em Configurações</h3><p>Temas (incluindo o Modo Retrô 16 bits num botão só), comportamento da ilha, notificações, rede e privacidade — cada interruptor explica o que faz antes de você ligar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTALAR / EM CONSTRUÇÃO ================= -->
+<section class="pad" id="instalar">
+  <div class="wrap">
+    <p class="kicker reveal">Instalação</p>
+    <h2 class="reveal">O instalador está sendo construído — <span style="color:var(--yellow)">ao vivo</span></h2>
+    <p class="sub reveal d1">Este site é publicado pelo GitHub Pages e os arquivos binários ainda não estão hospedados aqui. Em vez de botões que não levam a lugar nenhum, deixamos o canteiro aberto: nosso personagem está construindo o app tijolo a tijolo. Passe o mouse ou toque nele!</p>
+
+    <div class="scene reveal zoom" id="scene" title="Passe o mouse ou toque no personagem">
+      <div class="sign">APLICATIVO<br>EM CONSTRUÇÃO<small>WinOrbit 6.0.1</small></div>
+      <div class="bubble" id="bubble">Quase lá! Mais um tijolo…</div>
+      <div class="char" id="char">
+        <svg viewBox="0 0 120 150" width="120" height="150" shape-rendering="crispEdges" aria-label="Personagem pixel art com picareta">
+          <!-- pernas / botas -->
+          <rect x="42" y="118" width="12" height="20" fill="#3a5a8c"/><rect x="66" y="118" width="12" height="20" fill="#3a5a8c"/>
+          <rect x="38" y="136" width="18" height="10" fill="#1a1626"/><rect x="64" y="136" width="18" height="10" fill="#1a1626"/>
+          <!-- tronco -->
+          <rect x="40" y="76" width="40" height="46" fill="#f7941d"/>
+          <rect x="40" y="76" width="40" height="10" fill="#ffc23d"/>
+          <rect x="56" y="92" width="8" height="30" fill="#1a1626" opacity=".25"/>
+          <!-- braço esquerdo -->
+          <rect x="28" y="80" width="12" height="34" fill="#f2b183"/>
+          <rect x="28" y="80" width="12" height="10" fill="#f7941d"/>
+          <!-- cabeça -->
+          <rect x="44" y="34" width="34" height="34" fill="#f2b183"/>
+          <rect x="52" y="50" width="6" height="6" fill="#1a1626"/><rect x="66" y="50" width="6" height="6" fill="#1a1626"/>
+          <rect x="56" y="62" width="12" height="4" fill="#1a1626"/>
+          <!-- capacete -->
+          <rect x="40" y="22" width="42" height="14" fill="#ffc23d"/>
+          <rect x="52" y="12" width="18" height="12" fill="#ffc23d"/>
+          <rect x="58" y="26" width="6" height="8" fill="#fdf7ff"/>
+          <!-- braço + picareta (grupo que balança) -->
+          <g class="swing">
+            <rect x="78" y="82" width="26" height="11" fill="#f2b183"/>
+            <rect x="98" y="58" width="7" height="52" fill="#8a5a33"/>
+            <path d="M82 52 Q104 36 122 54 L116 62 Q104 50 90 60 Z" fill="#b9b6c8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="structure" id="structure">
+        <div class="block b4 wobble"></div><div class="block b3"></div><div class="block b2"></div><div class="block b1 wobble"></div>
+      </div>
+      <div class="ground"></div>
+    </div>
+    <div class="buildbar" role="progressbar" aria-label="Progresso da construção" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87" id="buildBar"><i id="buildFill2"></i></div>
+    <p class="buildbar-label" id="buildLabel">CONSTRUÇÃO: 0%</p>
+
+    <div class="soon-grid">
+      <div class="soon reveal from-l"><span class="tag">EM BREVE</span><h3>📥 Instalador (.exe)</h3><p>A versão instalável por usuário, sem administrador e sem precisar instalar o .NET. Será publicada aqui assim que o canteiro terminar — nenhum botão morto enquanto isso.</p></div>
+      <div class="soon reveal from-r"><span class="tag">EM BREVE</span><h3>🧳 Portátil (.zip)</h3><p>Descompacte em qualquer pasta e rode — as configurações ficam numa pasta <code>Data</code> ao lado do executável. Também a caminho, junto do instalador.</p></div>
+    </div>
+
+    <div class="info-grid" id="privacidade">
+      <div class="info reveal"><span style="font-size:1.5rem">🔒</span><h3>Privacidade</h3><p>Sem telemetria, sem contas e sem verificação de atualizações. O acesso à rede é um interruptor só: desligado, o app não abre conexão alguma. Cada recurso online (clima, letras, YouTube) tem o próprio interruptor e aparece no registro de rede em Sobre.</p></div>
+      <div class="info reveal d1"><span style="font-size:1.5rem">🛡️</span><h3>Segurança e permissões</h3><ul><li>Sem administrador, sem injeção de código, sem mexer em arquivos do sistema;</li><li>Executáveis <b>não assinados</b>: o SmartScreen pode avisar — use só arquivos vindos deste site;</li><li>Links abrem no seu navegador; o app não baixa nem instala nada sozinho.</li></ul></div>
+      <div class="info reveal d2"><span style="font-size:1.5rem">💾</span><h3>Seus dados ficam no seu PC</h3><p>Configurações, biblioteca de músicas, temas e histórico salvo ficam em <code>%APPDATA%\WinOrbit</code> (ou na pasta <code>Data</code> do portátil). Nada é enviado para servidor algum; exportar backup gera um .zip local.</p></div>
+      <div class="info reveal d3"><span style="font-size:1.5rem">⚠️</span><h3>Avisos importantes</h3><ul><li>Vídeo do YouTube com incorporação bloqueada mostra o erro do YouTube (sem simulação);</li><li>Letras sincronizadas dependem do LRCLIB e do interruptor de rede;</li><li>Remover um conjunto restaura a área de trabalho anterior pelos Perfis.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VERSÕES ================= -->
+<section class="pad" id="versoes">
+  <div class="wrap">
+    <p class="kicker reveal">Histórico</p>
+    <h2 class="reveal">Versões</h2>
+    <div class="timeline">
+      <div class="tl reveal"><b>6.0.1 — atual</b><p><b>Modo Retrô 16 bits completo:</b> um botão liga/desliga fonte pixel embutida, ícones pixel 12×12, animações em passos e paleta 16 bits no app inteiro — desligar restaura o tema anterior. Relógio Pixel "PLAYER 1" e conjunto Retrô Gamer inclusos. Pesquisa visual no Google Imagens/Pinterest registrada na entrega.</p></div>
+      <div class="tl reveal"><b>6.0.0</b><p>Correção do avanço automático de faixa nas pastas do YouTube; arrastar-e-soltar de faixas (reordenar e mover entre pastas) com animação; pastas como botões; Tema 8 retrô; notificações e download concluído corrigidos para aparecerem mesmo com música tocando; remoção do aviso de atualizações e dos links sem utilidade (lista completa na documentação da entrega).</p></div>
+      <div class="tl reveal"><b>5.0.0</b><p>Capa nas cápsulas e listas, ícones visíveis nos botões da lista, notificações clicáveis com histórico e persistência definitiva de clima e área de transferência.</p></div>
+      <div class="tl reveal"><b>4.x</b><p>Músicas do YouTube e locais na ilha com letra sincronizada, playlists salvas no PC e Sobre enxuto com a versão sempre visível.</p></div>
+      <div class="tl reveal"><b>3.x</b><p>Abertura ao passar o mouse, uma ilha por monitor e interface 100% em português brasileiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="pad" id="faq">
+  <div class="wrap">
+    <p class="kicker reveal">Perguntas frequentes</p>
+    <h2 class="reveal">Antes de baixar</h2>
+    <details class="reveal"><summary>Onde baixo o WinOrbit?</summary><p>Os arquivos (instalador e portátil) estão em construção nesta página e serão publicados aqui em breve — por isso os cartões de download estão marcados como <b>EM BREVE</b>, sem botões mortos. Quando forem publicados, usarão os formatos de sempre: instalador por usuário e zip portátil.</p></details>
+    <details class="reveal"><summary>O instalador pede administrador?</summary><p>Não. A instalação é por usuário, na pasta do seu perfil. O SmartScreen pode avisar porque os executáveis não são assinados digitalmente — clique em <b>Mais informações → Executar mesmo assim</b>.</p></details>
+    <details class="reveal"><summary>Preciso instalar o .NET?</summary><p>Não. O instalador e o portátil são autossuficientes (runtime embutido). Só quem compila do código-fonte precisa do .NET SDK 10.</p></details>
+    <details class="reveal"><summary>Minhas configurações da versão anterior continuam?</summary><p>Sim. As configurações ficam em <code>%APPDATA%\WinOrbit</code> e são lidas pela nova versão — inclusive a biblioteca de músicas e o histórico de notificações salvas.</p></details>
+    <details class="reveal"><summary>Como arrasto uma faixa para outra pasta?</summary><p>Na página Músicas, segure a faixa e arraste: a outra faixa se abre mostrando onde ela vai cair — dentro da mesma pasta para reordenar ou sobre outra pasta para mover. Solte para confirmar; levar para fora cancela sem mover.</p></details>
+    <details class="reveal"><summary>O Modo Retrô deixa o app pesado ou ilegível?</summary><p>Não pesa: é o mesmo app com outra fonte/ícones/animações em passos. Mas texto longo em fonte pixel cansa mais — por isso ele é um botão: ligou para jogar, desligou para ler.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="foot">
+  <p><b style="color:#fff">WinOrbit 6.0.1</b> · Ilha Dinâmica para Windows</p>
+  <p class="sign">CRIADO POR<br>DOUGLAS FELIPE DEV.</p>
+  <p><a href="https://douglasfelipe.dev">douglasfelipe.dev</a></p>
+</div></footer>
+
+<button id="toTop" aria-label="Voltar ao topo" data-blip>↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
