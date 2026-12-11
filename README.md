@@ -14,11 +14,7 @@ nos cartões.
 | `style.css` | Design system completo (pixel + vidro futurista), responsivo, `prefers-reduced-motion` |
 | `app.js` | Ilha interativa, gráficos simulados, scroll-driven, partículas do canteiro, sons opcionais |
 
-## Publicar no GitHub Pages
 
-1. Suba esta pasta (`index.html`, `style.css`, `app.js`) para um repositório.
-2. Settings → Pages → Branch `main` / raiz (ou pasta `/docs` se preferir).
-3. O site abre em `https://<usuario>.github.io/<repo>/`.
 
 ## Downloads
 
@@ -30,10 +26,7 @@ links reais para os arquivos (ex.: `href="WinOrbit-Setup-6.0.1.exe"`).
 ## Link do autor (rodapé)
 
 O link do rodapé aponta para `https://linktr.ee/douglasfelipe.dev` (Linktree do
-Douglas Felipe Dev., abre em nova aba). Não usar `https://douglasfelipe.dev`:
-esse domínio não pertence ao autor — hoje ele resolve para um site de outra
-pessoa (Douglas Souza, hospedado na Vercel), e era isso que causava o
-redirecionamento errado ao clicar no rodapé do site publicado.
+Douglas Felipe Dev., abre em nova aba).
 
 ## Notas
 
